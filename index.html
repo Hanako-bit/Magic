@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<title>С Новым Годом! 🎄</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(180deg, #0a0e27 0%, #1a1f4a 40%, #2d1b4e 70%, #4a1f5c 100%);
+    position: relative;
+    color: #fff;
+  }
+
+  .stars {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+      radial-gradient(2px 2px at 60% 70%, #fff, transparent),
+      radial-gradient(1px 1px at 50% 50%, #fff, transparent),
+      radial-gradient(1px 1px at 80% 10%, #fff, transparent),
+      radial-gradient(2px 2px at 90% 60%, #fff, transparent),
+      radial-gradient(1px 1px at 33% 80%, #fff, transparent),
+      radial-gradient(1px 1px at 15% 60%, #fff, transparent),
+      radial-gradient(2px 2px at 70% 20%, #fff, transparent);
+    animation: twinkle 4s ease-in-out infinite;
+    opacity: .7;
+  }
+  @keyframes twinkle { 0%,100%{opacity:.7} 50%{opacity:.3} }
+
+  .snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .snowflake {
+    position: absolute; top: -10px; color: #fff;
+    animation: fall linear infinite;
+  }
+  @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+  .scene {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 16px;
+  }
+
+  .character-wrap {
+    position: absolute;
+    bottom: 235px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(86vw, 420px);
+    display: flex;
+    justify-content: center;
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50%     { transform: translateX(-50%) translateY(-8px); }
+  }
+
+  .character-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 3px solid rgba(255, 182, 255, .65);
+    box-shadow:
+      0 0 35px rgba(184, 69, 255, .55),
+      0 0 80px rgba(255, 105, 180, .25),
+      inset 0 0 25px rgba(255, 255, 255, .15);
+    background: #1a1230;
+  }
+  .character-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 32%;
+    display: block;
+  }
+
+  .dialog {
+    position: relative;
+    width: 100%;
+    max-width: 820px;
+    background: rgba(18, 13, 38, .88);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 182, 255, .45);
+    border-radius: 16px;
+    padding: 32px 36px 26px;
+    box-shadow: 0 0 40px rgba(184, 69, 255, .35), inset 0 0 20px rgba(255, 182, 255, .08);
+    margin-bottom: 32px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .name-plate {
+    position: absolute;
+    top: -20px;
+    left: 28px;
+    background: linear-gradient(135deg, #ff69b4, #b845ff);
+    color: #fff;
+    padding: 7px 22px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1.05em;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, .5);
+  }
+
+  .text {
+    color: #fff;
+    font-size: 1.25em;
+    line-height: 1.6;
+    min-height: 96px;
+    text-shadow: 0 0 10px rgba(255, 182, 255, .25);
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.15em;
+    background: #ff69b4;
+    margin-left: 3px;
+    vertical-align: middle;
+    animation: blink 1s infinite;
+  }
+  @keyframes blink { 0%,50%{opacity:1} 51%,100%{opacity:0} }
+
+  .hint {
+    position: absolute;
+    bottom: -24px;
+    right: 22px;
+    color: rgba(255, 182, 255, .8);
+    font-size: .85em;
+    animation: pulse 2s infinite;
+    pointer-events: none;
+  }
+  @keyframes pulse { 0%,100%{opacity:.55} 50%{opacity:1} }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(8, 6, 24, .72);
+    backdrop-filter: blur(12px);
+    transition: opacity .6s ease, visibility .6s ease;
+  }
+  .overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .lock-box {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background: rgba(24, 17, 52, .95);
+    border: 2px solid rgba(255, 182, 255, .5);
+    border-radius: 20px;
+    padding: 36px 28px 28px;
+    box-shadow: 0 0 50px rgba(184, 69, 255, .4);
+    text-align: center;
+  }
+  .lock-box.shake { animation: shake .35s ease; }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+
+  .lock-icon { font-size: 2.2em; margin-bottom: 10px; }
+
+  .lock-title {
+    font-size: 1.3em;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #ffd1f0;
+  }
+  .lock-sub {
+    font-size: .95em;
+    color: rgba(255,255,255,.75);
+    margin-bottom: 20px;
+    line-height: 1.45;
+  }
+
+  .lock-input {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 182, 255, .4);
+    background: rgba(10, 8, 28, .8);
+    color: #fff;
+    font-size: 1.05em;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+    text-align: center;
+    letter-spacing: .5px;
+  }
+  .lock-input:focus {
+    border-color: #ff69b4;
+    box-shadow: 0 0 18px rgba(255, 105, 180, .45);
+  }
+
+  .lock-btn {
+    margin-top: 14px;
+    width: 100%;
+    padding: 13px 18px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ff69b4, #b845ff);
+    color: #fff;
+    font-size: 1.05em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .2s;
+    box-shadow: 0 6px 20px rgba(184, 69, 255, .45);
+  }
+  .lock-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255, 105, 180, .55); }
+  .lock-btn:active { transform: translateY(0); }
+
+  .lock-error {
+    min-height: 22px;
+    margin-top: 12px;
+    color: #ff8fb8;
+    font-size: .92em;
+    opacity: 0;
+    transition: opacity .2s;
+  }
+  .lock-error.show { opacity: 1; }
+
+  @media (max-width: 600px) {
+    .character-wrap { bottom: 250px; width: 90vw; }
+    .dialog { padding: 26px 18px 22px; }
+    .text { font-size: 1.05em; min-height: 84px; }
+    .lock-box { padding: 28px 18px 22px; }
+  }
+</style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="snow" id="snow"></div>
+
+  <div class="scene">
+    <div class="character-wrap">
+      <div class="character-frame">
+        <img id="hanakoImg"
+             src="hanako.jpg"
+             alt="Ханако"
+             onerror="this.onerror=null; this.src='https://cs10.pikabu.ru/post_img/2019/02/05/6/og_og_1549359693288418563.jpg';">
+      </div>
+    </div>
+
+    <div class="dialog" id="dialog">
+      <div class="name-plate">Ханако</div>
+      <div class="text" id="text"></div>
+      <div class="hint" id="hint">▼ клик / пробел</div>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="lock-box" id="lockBox">
+      <div class="lock-icon">🔒</div>
+      <div class="lock-title">Секретное поздравление</div>
+      <div class="lock-sub">Введи пароль, чтобы открыть подарок от Ханако ✨</div>
+      <input class="lock-input" id="lockInput" type="text" placeholder="Пароль" autocomplete="off" spellcheck="false">
+      <button class="lock-btn" id="lockBtn" type="button">Открыть подарок 🎁</button>
+      <div class="lock-error" id="lockError">Неверный пароль… Попробуй ещё раз!</div>
+    </div>
+  </div>
+
+<script>
+  // ============ НАСТРОЙКИ ============
+  const CHAR_NAME = "Ханако";
+  const PASSWORD = "HanakoMagic";
+  const DIALOG_LINES = [
+    "Ты разгадал загадку и нашёл меня! Какой же ты умница~ ☆",
+    "Поздравляю тебя с разгаданной загадкой!",
+    "Желаю тебе хорошего нового года! ✨",
+    "Пусть Новый Год принесёт тебе много счастья, здоровья, удачи и волшебства 🎄",
+    "С Новым Годом, мой дорогой друг! 🎁"
+  ];
+  // ===================================
+
+  const overlay    = document.getElementById('overlay');
+  const lockBox    = document.getElementById('lockBox');
+  const lockInput  = document.getElementById('lockInput');
+  const lockBtn    = document.getElementById('lockBtn');
+  const lockError  = document.getElementById('lockError');
+
+  const textEl     = document.getElementById('text');
+  const hintEl     = document.getElementById('hint');
+  const dialogEl   = document.getElementById('dialog');
+  document.querySelector('.name-plate').textContent = CHAR_NAME;
+
+  let unlocked = false;
+  let lineIdx = 0, charIdx = 0, currentText = "", isTyping = false;
+
+  function tryUnlock() {
+    const val = lockInput.value.trim();
+    if (val === PASSWORD) {
+      unlocked = true;
+      lockError.classList.remove('show');
+      overlay.classList.add('hidden');
+      lineIdx = 0; charIdx = 0; currentText = "";
+      textEl.innerHTML = "";
+      setTimeout(typeNext, 500);
+    } else {
+      lockError.classList.add('show');
+      lockBox.classList.remove('shake');
+      void lockBox.offsetWidth;
+      lockBox.classList.add('shake');
+      lockInput.value = "";
+      lockInput.focus();
+    }
+  }
+
+  lockBtn.addEventListener('click', tryUnlock);
+  lockInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      tryUnlock();
+    }
+  });
+
+  function typeNext() {
+    if (!unlocked || lineIdx >= DIALOG_LINES.length) {
+      if (lineIdx >= DIALOG_LINES.length) hintEl.style.display = 'none';
+      return;
+    }
+    const line = DIALOG_LINES[lineIdx];
+    if (charIdx < line.length) {
+      currentText += line[charIdx++];
+      textEl.innerHTML = currentText + '<span class="cursor"></span>';
+      isTyping = true;
+      setTimeout(typeNext, 38);
+    } else {
+      isTyping = false;
+      textEl.innerHTML = currentText;
+    }
+  }
+
+  function nextLine() {
+    if (!unlocked) return;
+    if (lineIdx >= DIALOG_LINES.length) return;
+
+    if (isTyping) {
+      currentText = DIALOG_LINES[lineIdx];
+      textEl.innerHTML = currentText;
+      isTyping = false;
+      charIdx = currentText.length;
+      return;
+    }
+
+    lineIdx++;
+    if (lineIdx >= DIALOG_LINES.length) {
+      hintEl.style.display = 'none';
+      return;
+    }
+    currentText = ""; charIdx = 0;
+    textEl.innerHTML = "";
+    setTimeout(typeNext, 220);
+  }
+
+  dialogEl.addEventListener('click', nextLine);
+
+  document.addEventListener('keydown', e => {
+    if (!unlocked) return;
+    if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      nextLine();
+    }
+  });
+
+  const snowBox = document.getElementById('snow');
+  const flakes = ['❄', '❅', '❆', '✦', '✧'];
+  for (let i = 0; i < 32; i++) {
+    const f = document.createElement('div');
+    f.className = 'snowflake';
+    f.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+    f.style.left = Math.random() * 100 + '%';
+    f.style.fontSize = (Math.random() * 1 + .6) + 'em';
+    f.style.animationDuration = (Math.random() * 5 + 5) + 's';
+    f.style.animationDelay = (Math.random() * 5) + 's';
+    f.style.opacity = Math.random() * .5 + .3;
+    snowBox.appendChild(f);
+  }
+</script>
+</body>
+</html>
